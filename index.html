@@ -50,12 +50,18 @@
 
          /* ========== PUBLISHED WORKS SECTION ========== */
          .published-section { padding: 2rem 0; border-bottom: 1px solid var(--border); }
-         .published-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 10px; }
+         .published-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px; }
          .published-title { font-size: 1.1rem; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 8px; }
          .published-title::before { content: ''; display: inline-block; width: 4px; height: 22px; background: var(--blue); border-radius: 2px; }
          .published-count { font-size: 0.75rem; background: var(--blue-light); color: var(--blue); padding: 4px 12px; border-radius: 20px; font-weight: 600; border: 1px solid #a8c4e8; }
 
-         /* Gallery Grid */
+         /* View Toggle */
+         .view-toggle { display: flex; gap: 6px; margin-bottom: 1.5rem; }
+         .view-btn { padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--border); background: #fff; cursor: pointer; font-family: 'Hind Siliguri', sans-serif; font-size: 0.8rem; font-weight: 600; color: #666; transition: all 0.15s; }
+         .view-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+         .view-btn:hover:not(.active) { background: var(--blue-light); color: var(--blue); border-color: var(--blue); }
+
+         /* Gallery Grid (flat view) */
          .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
          .gallery-item { background: #fff; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
          .gallery-item:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(26,95,168,0.15); border-color: var(--blue); }
@@ -64,6 +70,47 @@
          .gallery-info { padding: 8px 10px; }
          .gallery-num { font-size: 0.65rem; font-weight: 700; color: var(--blue); margin-bottom: 2px; }
          .gallery-paper { font-size: 0.72rem; color: #555; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+         /* ===== GROUPED VIEW ===== */
+         .grouped-view { display: none; }
+         .paper-group { margin-bottom: 2rem; }
+         .paper-group-header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px 10px 0 0; background: var(--blue); color: #fff; }
+         .paper-group-name { font-size: 1rem; font-weight: 700; flex: 1; }
+         .paper-group-count { font-size: 0.75rem; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px; }
+         .paper-group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 12px; background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; }
+
+         /* পত্রিকার রঙ */
+         .pg-zaijaidin .paper-group-header { background: #c0392b; }
+         .pg-kalerkantho .paper-group-header { background: #1a5fa8; }
+         .pg-amardesh .paper-group-header { background: #1a7a4a; }
+         .pg-samakal .paper-group-header { background: #6c3483; }
+         .pg-khabrer .paper-group-header { background: #0d7377; }
+         .pg-bdpratidin .paper-group-header { background: #b8860b; }
+         .pg-janakantho .paper-group-header { background: #2c3e50; }
+         .pg-jugantor .paper-group-header { background: #e67e22; }
+         .pg-bhorer .paper-group-header { background: #16a085; }
+         .pg-khola .paper-group-header { background: #8e44ad; }
+         .pg-nayadiganta .paper-group-header { background: #2980b9; }
+         .pg-amadersomoy .paper-group-header { background: #27ae60; }
+         .pg-protidinersangbad .paper-group-header { background: #c0392b; }
+         .pg-protidinerbangladesh .paper-group-header { background: #1abc9c; }
+         .pg-manabkantho .paper-group-header { background: #d35400; }
+         .pg-bdkhobor .paper-group-header { background: #7f8c8d; }
+         .pg-kalbela .paper-group-header { background: #2c3e50; }
+         .pg-deshrupantor .paper-group-header { background: #1a5fa8; }
+         .pg-dainikbangla .paper-group-header { background: #c0392b; }
+         .pg-prothomalo .paper-group-header { background: #e74c3c; }
+         .pg-somoyeralo .paper-group-header { background: #f39c12; }
+         .pg-mouchak .paper-group-header { background: #27ae60; }
+         .pg-inkilab .paper-group-header { background: #16a085; }
+         .pg-ajkerpotrika .paper-group-header { background: #8e44ad; }
+         .pg-pubarkon .paper-group-header { background: #2980b9; }
+         .pg-rasto .paper-group-header { background: #7f8c8d; }
+         .pg-ajkerkagoj .paper-group-header { background: #d35400; }
+         .pg-alokito .paper-group-header { background: #1a7a4a; }
+         .pg-ittafaq .paper-group-header { background: #2c3e50; }
+         .pg-ohoroho .paper-group-header { background: #6c3483; }
+         .pg-kriralog .paper-group-header { background: #c0392b; }
 
          /* Modal */
          .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
@@ -136,6 +183,7 @@
             .name { font-size: 1.6rem; }
             .articles-grid { grid-template-columns: 1fr; }
             .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+            .paper-group-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
          }
       </style>
    </head>
@@ -168,7 +216,6 @@
                <div class="stat"><span class="stat-num">২৫০+</span><span class="stat-label">ফিচার প্রতি বছর</span></div>
             </div>
          </div>
-         <!-- /Hero -->
 
          <!-- About -->
          <div class="section">
@@ -177,7 +224,6 @@
                মুহাম্মদ শফিকুর রহমান — বাংলাদেশের একজন অভিজ্ঞ ফিচার লেখক। ১৯৯৫ সাল থেকে কলম ধরেছেন; তিন দশকেরও বেশি সময় ধরে লিখে চলেছেন জীবনঘনিষ্ঠ মানুষের কথা। ঢাকাসহ সারা দেশ থেকে প্রকাশিত ২১টি পত্রিকায় নিয়মিত তাঁর লেখা ছাপা হয়। এমবিএ ডিগ্রিধারী এই লেখকের কলমে উঠে আসে সমাজের নানা স্তরের মানুষের অর্জন, সংগ্রাম ও সাফল্যের গল্প — কারণ তিনি বিশ্বাস করেন, প্রতিটি জীবনেই আছে একটি অনন্য আখ্যান।
             </div>
          </div>
-         <!-- /About -->
 
          <!-- ========== বিভিন্ন পত্রিকায় প্রকাশিত লেখা ========== -->
          <div class="published-section" id="published-works">
@@ -185,11 +231,21 @@
                <div class="published-title">বিভিন্ন পত্রিকায় প্রকাশিত লেখা</div>
                <span class="published-count">৮৬টি লেখা</span>
             </div>
-            <div class="gallery-grid" id="galleryGrid">
-               <!-- JavaScript দিয়ে তৈরি হবে -->
+
+            <!-- View Toggle Buttons -->
+            <div class="view-toggle">
+               <button class="view-btn active" id="btnFlat" onclick="switchView('flat')">📋 সব লেখা</button>
+               <button class="view-btn" id="btnGrouped" onclick="switchView('grouped')">📰 পত্রিকা অনুযায়ী</button>
             </div>
+
+            <!-- Flat View -->
+            <div id="flatView">
+               <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+
+            <!-- Grouped View -->
+            <div class="grouped-view" id="groupedView"></div>
          </div>
-         <!-- /প্রকাশিত লেখা -->
 
          <!-- Modal -->
          <div class="modal-overlay" id="modalOverlay">
@@ -211,13 +267,11 @@
                </div>
             </div>
          </div>
-         <!-- /Modal -->
 
-         <!-- Articles -->
+         <!-- Articles (বাছাই করা লেখা) -->
          <div class="section">
             <div class="section-label">বাছাই করা লেখা</div>
 
-            <!-- নারী -->
             <div class="category-group cat-purple" id="নারী">
                <div class="category-heading"><span class="cat-dot"></span> নারী</div>
                <div class="articles-grid">
@@ -233,9 +287,7 @@
                   </a>
                </div>
             </div>
-            <!-- /নারী -->
 
-            <!-- ক্যালিগ্রাফি -->
             <div class="category-group cat-purple" id="ক্যালিগ্রাফি">
                <div class="category-heading"><span class="cat-dot"></span> ক্যালিগ্রাফি</div>
                <div class="articles-grid">
@@ -251,9 +303,7 @@
                   </a>
                </div>
             </div>
-            <!-- /ক্যালিগ্রাফি -->
 
-            <!-- ফ্রিল্যান্সিং -->
             <div class="category-group cat-purple" id="ফ্রিল্যান্সিং">
                <div class="category-heading"><span class="cat-dot"></span> ফ্রিল্যান্সিং</div>
                <div class="articles-grid">
@@ -279,9 +329,7 @@
                   </a>
                </div>
             </div>
-            <!-- /ফ্রিল্যান্সিং -->
 
-            <!-- সফলতার গল্প -->
             <div class="category-group cat-green" id="সফলতার-গল্প">
                <div class="category-heading"><span class="cat-dot"></span> সফলতার গল্প</div>
                <div class="articles-grid">
@@ -297,9 +345,7 @@
                   </a>
                </div>
             </div>
-            <!-- /সফলতার গল্প -->
 
-            <!-- মানুষের গল্প -->
             <div class="category-group cat-blue" id="মানুষের-গল্প">
                <div class="category-heading"><span class="cat-dot"></span> মানুষের গল্প</div>
                <div class="articles-grid">
@@ -315,9 +361,7 @@
                   </a>
                </div>
             </div>
-            <!-- /মানুষের গল্প -->
 
-            <!-- পরিবেশ ও প্রকৃতি -->
             <div class="category-group cat-teal" id="পরিবেশ-ও-প্রকৃতি">
                <div class="category-heading"><span class="cat-dot"></span> পরিবেশ ও প্রকৃতি</div>
                <div class="articles-grid">
@@ -341,7 +385,7 @@
                      <div class="card-title">পাখির পরম ভরসা সায়েদ</div>
                      <div class="card-meta"><span>কালের কণ্ঠ</span><span class="sep"></span><span>২৫ এপ্রিল ২০২৬</span><span class="arrow">↗</span></div>
                   </a>
-                  <a class="card" href="https://samakal.com/kisualonil/article/336070/%E0%A6%AE%E0%A7%87%E0%A6%9B%E0%A7%8B%E0%A6%AC%E0%A6%BF%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0-%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%81-%E0%A6%AC%E0%A6%96%E0%A6%A4%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0-%E0%A6%AE%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0" target="_blank" rel="noopener">
+                  <a class="card" href="https://samakal.com/kisualonil/article/336070" target="_blank" rel="noopener">
                      <div class="card-topic">পরিবেশ ও প্রকৃতি</div>
                      <div class="card-title">মেছোবিড়ালের বন্ধু বখতিয়ার মাস্টার</div>
                      <div class="card-meta"><span>সমকাল</span><span class="sep"></span><span>৩১ জানুয়ারি ২০২৬</span><span class="arrow">↗</span></div>
@@ -358,9 +402,7 @@
                   </a>
                </div>
             </div>
-            <!-- /পরিবেশ ও প্রকৃতি -->
 
-            <!-- ধর্ম ও জীবন -->
             <div class="category-group cat-gold" id="ধর্ম-ও-জীবন">
                <div class="category-heading"><span class="cat-dot"></span> ধর্ম ও জীবন</div>
                <div class="articles-grid">
@@ -369,16 +411,14 @@
                      <div class="card-title">প্রাণী হত্যা ইসলামের শিক্ষা নয়</div>
                      <div class="card-meta"><span>সময়ের আলো</span><span class="sep"></span><span>১৯ এপ্রিল ২০২৬</span><span class="arrow">↗</span></div>
                   </a>
-                  <a class="card" href="https://www.deshrupantor.com/228044/%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A6%86%E0%A6%A8-%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A6%BF%E0%A6%B8%E0%A7%87-%E0%A6%9C%E0%A6%BF%E0%A6%A8-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B8%E0%A6%99%E0%A7%8D%E0%A6%97" target="_blank" rel="noopener">
+                  <a class="card" href="https://www.deshrupantor.com/228044" target="_blank" rel="noopener">
                      <div class="card-topic">ধর্ম ও জীবন</div>
                      <div class="card-title">কোরআন-হাদিসে জিন প্রসঙ্গ</div>
                      <div class="card-meta"><span>দেশ রূপান্তর</span><span class="sep"></span><span>২৮ জুন ২০২০</span><span class="arrow">↗</span></div>
                   </a>
                </div>
             </div>
-            <!-- /ধর্ম ও জীবন -->
 
-            <!-- ঐতিহ্য ও সংস্কৃতি -->
             <div class="category-group cat-red" id="ঐতিহ্য-ও-সংস্কৃতি">
                <div class="category-heading"><span class="cat-dot"></span> ঐতিহ্য ও সংস্কৃতি</div>
                <div class="articles-grid">
@@ -389,23 +429,19 @@
                   </a>
                </div>
             </div>
-            <!-- /ঐতিহ্য ও সংস্কৃতি -->
 
-            <!-- লেখালেখি -->
             <div class="category-group cat-purple" id="লেখালেখি">
                <div class="category-heading"><span class="cat-dot"></span> লেখালেখি</div>
                <div class="articles-grid">
-                  <a class="card" href="https://www.deshrupantor.com/674882/%E0%A6%B8%E0%A6%82%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%AA%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A7%87-%E0%A6%AB%E0%A6%BF%E0%A6%9A%E0%A6%BE%E0%A6%B0-%E0%A6%B2%E0%A6%BF%E0%A6%96%E0%A6%A4%E0%A7%87-%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%8B-%E0%A6%A4%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%93" target="_blank" rel="noopener">
+                  <a class="card" href="https://www.deshrupantor.com/674882" target="_blank" rel="noopener">
                      <div class="card-topic">লেখালেখি</div>
                      <div class="card-title">সংবাদপত্রে ফিচার লিখতে পারো তুমিও</div>
                      <div class="card-meta"><span>দেশ রূপান্তর</span><span class="sep"></span><span>২৭ মার্চ ২০২৬</span><span class="arrow">↗</span></div>
                   </a>
                </div>
             </div>
-            <!-- /লেখালেখি -->
 
          </div>
-         <!-- /Articles Section -->
 
          <div class="footer">
             <span class="footer-copy">© মুহাম্মদ শফিকুর রহমান</span>
@@ -415,40 +451,202 @@
       </div>
 
       <script>
-         // ===== পত্রিকার নামের তালিকা =====
-         // আপনি চাইলে এখানে প্রতিটি নম্বরের জন্য পত্রিকার নাম লিখতে পারেন
-         // যেমন: 3: "কালের কণ্ঠ" — না লিখলে খালি থাকবে
+         // ===== পত্রিকার নামের তালিকা (সম্পূর্ণ) =====
          const paperNames = {
-            1: "কালের কণ্ঠ",
-            2: "প্রথম আলো",
-            3: "বাংলাদেশ প্রতিদিন",
-            // বাকিগুলো আপনি পরে যোগ করুন
+            1:  "ইত্তেফাক",
+            2:  "জনকন্ঠ",
+            3:  "ভোরের কাগজ",
+            4:  "কালেরকন্ঠ",
+            5:  "খোলা কাগজ",
+            6:  "খোলা কাগজ",
+            7:  "যুগান্তর",
+            8:  "যায়যায়দিন",
+            9:  "নয়াদিগন্ত",
+            10: "মানবকন্ঠ",
+            11: "প্রতিদিনের সংবাদ",
+            12: "যুগান্তর",
+            13: "আমাদের সময়",
+            14: "আমাদের সময়",
+            15: "বাংলাদেশের খবর",
+            16: "কালেরকন্ঠ",
+            17: "কালবেলা",
+            18: "মানবকন্ঠ",
+            19: "আমাদের সময়",
+            20: "সমকাল",
+            21: "ইত্তেফাক",
+            22: "দৈনিক বাংলা",
+            23: "প্রতিদিনের বাংলাদেশ",
+            24: "দৈনিক বাংলা",
+            25: "প্রতিদিনের সংবাদ",
+            26: "প্রতিদিনের বাংলাদেশ",
+            27: "কালেরকন্ঠ",
+            28: "দেশ রূপান্তর",
+            29: "প্রতিদিনের বাংলাদেশ",
+            30: "সময়ের আলো",
+            31: "সময়ের আলো",
+            32: "খবরের কাগজ",
+            33: "প্রথম আলো",
+            34: "মৌচাকে ঢিল",
+            35: "মৌচাকে ঢিল",
+            36: "মৌচাকে ঢিল",
+            37: "আমারদেশ",
+            38: "যুগান্তর",
+            39: "মৌচাকে ঢিল",
+            40: "মৌচাকে ঢিল",
+            41: "মৌচাকে ঢিল",
+            42: "ইনকিলাব",
+            43: "আজকের কাগজ",
+            44: "প্রথম আলো",
+            45: "প্রথম আলো",
+            46: "রাস্ট্র",
+            47: "অহরহ",
+            48: "যায়যায়দিন",
+            49: "ইনকিলাব",
+            50: "অহরহ",
+            51: "রাস্ট্র",
+            52: "প্রথম আলো",
+            53: "যায়যায়দিন",
+            54: "আজকের কাগজ",
+            55: "ইনকিলাব",
+            56: "আজকের কাগজ",
+            57: "প্রথম আলো",
+            58: "আলোকিত বাংলাদেশ",
+            59: "দেশ রূপান্তর",
+            60: "ইনকিলাব",
+            61: "ক্রীড়ালোক",
+            62: "খবরের কাগজ",
+            63: "ক্রীড়ালোক",
+            64: "ইনকিলাব",
+            65: "জনকন্ঠ",
+            66: "",
+            67: "পূবার্কোন",
+            68: "আলোকিত বাংলাদেশ",
+            69: "",
+            70: "আজকের পত্রিকা",
+            71: "সমকাল",
+            72: "আমারদেশ",
+            73: "কালেরকন্ঠ",
+            74: "",
+            75: "আজকের কাগজ",
+            76: "কালেরকন্ঠ",
+            77: "প্রতিদিনের সংবাদ",
+            78: "আমারদেশ",
+            79: "খবরের কাগজ",
+            80: "জনকন্ঠ",
+            81: "ভোরের কাগজ",
+            82: "দেশ রূপান্তর",
+            83: "যায়যায়দিন",
+            84: "খবরের কাগজ",
+            85: "ভোরের কাগজ",
+            86: "যুগান্তর",
          };
+
+         // ===== পত্রিকা অনুযায়ী গ্রুপ (ক্রম অনুযায়ী) =====
+         const paperGroups = [
+            { name: "যায়যায়দিন",           cls: "pg-zaijaidin",           items: [83,79,48,53] },
+            { name: "কালেরকন্ঠ",             cls: "pg-kalerkantho",         items: [4,27,73,76,16] },
+            { name: "আমারদেশ",               cls: "pg-amardesh",             items: [72,37,78] },
+            { name: "সমকাল",                 cls: "pg-samakal",              items: [20,71] },
+            { name: "খবরের কাগজ",            cls: "pg-khabrer",              items: [32,79,84,62] },
+            { name: "জনকন্ঠ",                cls: "pg-janakantho",           items: [2,80,65,64] },
+            { name: "যুগান্তর",              cls: "pg-jugantor",             items: [7,12,38,86] },
+            { name: "ভোরের কাগজ",            cls: "pg-bhorer",               items: [85,3,81] },
+            { name: "খোলা কাগজ",             cls: "pg-khola",                items: [5,6] },
+            { name: "নয়াদিগন্ত",             cls: "pg-nayadiganta",          items: [9] },
+            { name: "আমাদের সময়",            cls: "pg-amadersomoy",          items: [13,14,19] },
+            { name: "প্রতিদিনের সংবাদ",      cls: "pg-protidinersangbad",    items: [11,77,25] },
+            { name: "প্রতিদিনের বাংলাদেশ",   cls: "pg-protidinerbangladesh", items: [23,26,29] },
+            { name: "মানবকন্ঠ",              cls: "pg-manabkantho",          items: [18,10] },
+            { name: "বাংলাদেশের খবর",        cls: "pg-bdkhobor",             items: [15] },
+            { name: "কালবেলা",               cls: "pg-kalbela",              items: [17] },
+            { name: "দেশ রূপান্তর",           cls: "pg-deshrupantor",         items: [28,82,59] },
+            { name: "দৈনিক বাংলা",           cls: "pg-dainikbangla",         items: [24,22] },
+            { name: "প্রথম আলো",             cls: "pg-prothomalo",           items: [33,44,45,52,57] },
+            { name: "সময়ের আলো",             cls: "pg-somoyeralo",           items: [30,31] },
+            { name: "মৌচাকে ঢিল",            cls: "pg-mouchak",              items: [35,39,40,41,34,36] },
+            { name: "ইনকিলাব",               cls: "pg-inkilab",              items: [42,49,55,60,64] },
+            { name: "আজকের পত্রিকা",         cls: "pg-ajkerpotrika",         items: [70] },
+            { name: "পূবার্কোন",              cls: "pg-pubarkon",             items: [67] },
+            { name: "রাস্ট্র",               cls: "pg-rasto",                items: [46,51,64] },
+            { name: "আজকের কাগজ",            cls: "pg-ajkerkagoj",           items: [43,54,56,75] },
+            { name: "আলোকিত বাংলাদেশ",       cls: "pg-alokito",              items: [68,58] },
+            { name: "ইত্তেফাক",              cls: "pg-ittafaq",              items: [1,21,4] },
+            { name: "অহরহ",                  cls: "pg-ohoroho",              items: [47,50] },
+            { name: "ক্রীড়ালোক",             cls: "pg-kriralog",             items: [61,63] },
+         ];
 
          const TOTAL = 86;
          let currentIndex = 0;
 
-         // Gallery তৈরি
-         const grid = document.getElementById('galleryGrid');
-         for (let i = 1; i <= TOTAL; i++) {
-            const item = document.createElement('div');
-            item.className = 'gallery-item';
-            item.setAttribute('data-index', i - 1);
-            const paper = paperNames[i] || '';
-            item.innerHTML = `
-               <img class="gallery-thumb" src="লেখা (${i}).jpg" alt="লেখা ${i}"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-               <div class="gallery-thumb-placeholder" style="display:none;">📰</div>
-               <div class="gallery-info">
-                  <div class="gallery-num">লেখা #${i}</div>
-                  <div class="gallery-paper">${paper}</div>
-               </div>
-            `;
-            item.addEventListener('click', () => openModal(i - 1));
-            grid.appendChild(item);
+         // ===== Flat Gallery =====
+         function buildFlatGallery() {
+            const grid = document.getElementById('galleryGrid');
+            for (let i = 1; i <= TOTAL; i++) {
+               const paper = paperNames[i] || '';
+               const item = document.createElement('div');
+               item.className = 'gallery-item';
+               item.setAttribute('data-index', i - 1);
+               item.innerHTML = `
+                  <img class="gallery-thumb" src="লেখা (${i}).jpg" alt="লেখা ${i}"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div class="gallery-thumb-placeholder" style="display:none;">📰</div>
+                  <div class="gallery-info">
+                     <div class="gallery-num">লেখা #${i}</div>
+                     <div class="gallery-paper">${paper}</div>
+                  </div>
+               `;
+               item.addEventListener('click', () => openModal(i - 1));
+               grid.appendChild(item);
+            }
          }
 
-         // Modal খোলা
+         // ===== Grouped View =====
+         function buildGroupedView() {
+            const container = document.getElementById('groupedView');
+            paperGroups.forEach(group => {
+               const div = document.createElement('div');
+               div.className = `paper-group ${group.cls}`;
+               const gridItems = group.items.map(num => `
+                  <div class="gallery-item" onclick="openModal(${num - 1})" style="cursor:pointer;">
+                     <img class="gallery-thumb" src="লেখা (${num}).jpg" alt="লেখা ${num}"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                     <div class="gallery-thumb-placeholder" style="display:none;">📰</div>
+                     <div class="gallery-info">
+                        <div class="gallery-num">লেখা #${num}</div>
+                     </div>
+                  </div>
+               `).join('');
+               div.innerHTML = `
+                  <div class="paper-group-header">
+                     <span class="paper-group-name">📰 ${group.name}</span>
+                     <span class="paper-group-count">${group.items.length}টি লেখা</span>
+                  </div>
+                  <div class="paper-group-grid">${gridItems}</div>
+               `;
+               container.appendChild(div);
+            });
+         }
+
+         // ===== View Toggle =====
+         function switchView(type) {
+            const flatView = document.getElementById('flatView');
+            const groupedView = document.getElementById('groupedView');
+            const btnFlat = document.getElementById('btnFlat');
+            const btnGrouped = document.getElementById('btnGrouped');
+            if (type === 'flat') {
+               flatView.style.display = 'block';
+               groupedView.style.display = 'none';
+               btnFlat.classList.add('active');
+               btnGrouped.classList.remove('active');
+            } else {
+               flatView.style.display = 'none';
+               groupedView.style.display = 'block';
+               btnFlat.classList.remove('active');
+               btnGrouped.classList.add('active');
+            }
+         }
+
+         // ===== Modal =====
          function openModal(index) {
             currentIndex = index;
             updateModal();
@@ -479,7 +677,6 @@
             document.body.style.overflow = '';
          }
 
-         // Overlay click বা Escape দিয়ে বন্ধ
          document.getElementById('modalOverlay').addEventListener('click', function(e) {
             if (e.target === this) closeModal();
          });
@@ -490,6 +687,10 @@
             if (e.key === 'ArrowLeft') navigate(-1);
             if (e.key === 'ArrowRight') navigate(1);
          });
+
+         // ===== Init =====
+         buildFlatGallery();
+         buildGroupedView();
       </script>
 
    </body>
